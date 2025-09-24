@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes background-pan {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+:root {
+  --background: 240 5% 96%; /* slate-100 */
+  --foreground: 240 10% 4%; /* slate-950 */
+
+  --card: 0 0% 100%;
+  --card-foreground: 240 10% 4%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 240 10% 4%;
+
+  --primary: 262.1 83.3% 57.8%; /* indigo-500 */
+  --primary-foreground: 0 0% 100%;
+
+  --primary-gradient-start: 262.1 83.3% 57.8%;
+  --primary-gradient-end: 240 5.9% 59%;
+
+  --secondary: 240 5% 90%; /* slate-200 */
+  --secondary-foreground: 240 6% 10%;
+
+  --muted: 240 5% 90%;
+  --muted-foreground: 240 4% 46%;
+
+  --accent: 240 5% 85%;
+  --accent-foreground: 240 6% 10%;
+
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 0 0% 100%;
+
+  --border: 240 6% 85%;
+  --input: 240 6% 85%;
+  --ring: 262.1 83.3% 57.8%;
+
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: 240 10% 4%; /* slate-950 */
+  --foreground: 240 5% 96%; /* slate-100 */
+
+  --card: 240 10% 9%; /* slate-900 */
+  --card-foreground: 240 5% 96%;
+
+  --popover: 240 10% 4%;
+  --popover-foreground: 240 5% 96%;
+
+  --primary: 240 5% 96%;
+  --primary-foreground: 240 10% 4%;
+
+  --primary-gradient-start: 263.4 91.2% 59.8%;
+  --primary-gradient-end: 240 5% 65%;
+
+  --secondary: 240 4% 12%; /* slate-800 */
+  --secondary-foreground: 240 5% 96%;
+
+  --muted: 240 4% 12%;
+  --muted-foreground: 240 5% 65%;
+
+  --accent: 240 4% 15%;
+  --accent-foreground: 240 5% 96%;
+
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 0 0% 100%;
+
+  --border: 240 4% 18%;
+  --input: 240 4% 18%;
+  --ring: 263.4 91.2% 59.8%;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, hsl(var(--background)) 0%, hsl(var(--primary) / 0.05) 50%, hsl(var(--background)) 100%);
+    background-size: 200% 200%;
+    animation: background-pan 20s ease infinite;
+}
+
+.prose {
+    color: hsl(var(--foreground) / 0.9);
+}
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+    color: hsl(var(--foreground));
+    font-weight: 700;
+}
+.prose h1 { font-size: 1.875rem; line-height: 2.25rem; margin-bottom: 1em; }
+.prose h2 { font-size: 1.5rem; line-height: 2rem; margin-top: 2em; margin-bottom: 1em; padding-bottom: 0.3em; border-bottom: 1px solid hsl(var(--border));}
+.prose h3 { font-size: 1.25rem; line-height: 1.75rem; margin-top: 1.5em; margin-bottom: 0.75em; }
+.prose p, .prose ul, .prose ol { line-height: 1.7; }
+
+.prose strong {
+    color: hsl(var(--foreground));
+}
+.prose a {
+    color: hsl(var(--primary));
+    text-decoration: none;
+    transition: color 0.2s;
+}
+.prose a:hover {
+    color: hsl(var(--primary) / 0.8);
+    text-decoration: underline;
+}
+.prose blockquote {
+    color: hsl(var(--muted-foreground));
+    border-left-color: hsl(var(--border));
+    border-left-width: 4px;
+    padding-left: 1em;
+    font-style: italic;
+}
+.prose code {
+    color: hsl(var(--primary));
+    background-color: hsl(var(--secondary) / 0.7);
+    padding: 0.2em 0.4em;
+    margin: 0;
+    font-size: 85%;
+    border-radius: 6px;
+    font-family: 'Courier New', Courier, monospace;
+}
+.prose pre {
+    background-color: hsl(var(--secondary));
+    color: hsl(var(--secondary-foreground));
+    padding: 1em;
+    border-radius: 0.5rem;
+    border: 1px solid hsl(var(--border));
+    overflow-x: auto;
+}
+.prose pre code {
+    color: inherit;
+    background-color: transparent;
+    padding: 0;
+    margin: 0;
+    font-size: inherit;
+    border-radius: 0;
+}
+.prose hr {
+    border-color: hsl(var(--border));
+    margin-top: 2em;
+    margin-bottom: 2em;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: hsl(var(--border));
+  border-radius: 20px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: hsl(var(--muted-foreground));
+}
