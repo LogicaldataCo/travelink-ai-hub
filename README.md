@@ -25,19 +25,36 @@ An AI-powered application designed to streamline and automate marketing campaign
 - **Frontend:** [React](https://reactjs.org/), [TypeScript](https://www.typescriptlang.org/), [Tailwind CSS](https://tailwindcss.com/)
 - **AI:** [Google Gemini API](https://ai.google.dev/) via `@google/genai`
 - **Markdown Rendering:** [Marked.js](https://marked.js.org/)
-- **Deployment:** The application is a single `index.html` file with ES modules, designed for easy deployment on any static hosting service.
+- **Build Tool:** [Vite](https://vitejs.dev/)
+- **Deployment:** Modern React application with component-based architecture
 
 ## 🚀 Getting Started
 
 ### Prerequisites
 
-To run this application, you need a modern web browser that supports ES Modules.
+- Node.js (version 16 or higher)
+- npm or yarn package manager
+- Google Gemini API key
+
+### Installation
+
+1. Clone the repository
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Create a `.env` file in the project root and add your Google Gemini API key:
+   ```bash
+   VITE_API_KEY=your_google_gemini_api_key_here
+   ```
+4. Start the development server:
+   ```bash
+   npm run dev
+   ```
 
 ### Configuration
 
-This application requires a Google Gemini API key. The key must be provided as an environment variable named `API_KEY` in the execution environment where the application is hosted.
-
-The application is designed to read this key directly from `process.env.API_KEY`.
+This application requires a Google Gemini API key. The key must be provided as an environment variable named `VITE_API_KEY` in the `.env` file.
 
 ## 📖 How to Use
 
@@ -55,21 +72,64 @@ The application is designed to read this key directly from `process.env.API_KEY`
 
 ## 🏗️ Project Structure
 
-This application is built as a **single-file React application** (`index.tsx`). This architecture was chosen for simplicity and ease of deployment, encapsulating all logic, components, and styles within a self-contained structure.
+This application has been successfully migrated from a single-file prototype to a modern, component-based architecture using Vite:
 
-The `index.tsx` file is internally organized into logical sections:
+```
+travelink-ai-hub/
+├── public/
+│   └── favicon.svg
+├── src/
+│   ├── api/
+│   │   └── gemini.ts         # All Gemini API call logic
+│   ├── assets/
+│   │   └── icons.tsx         # SVG icons component
+│   ├── components/
+│   │   ├── common/           # Reusable UI components (Button, ErrorBoundary, etc.)
+│   │   ├── layout/           # Header, etc.
+│   │   └── App/              # Components specific to the main app functionality
+│   │       ├── HistoryPanel.tsx
+│   │       ├── OutputDisplay.tsx
+│   │       ├── OutputPlaceholder.tsx
+│   │       ├── ProgressIndicator.tsx
+│   │       ├── WorkflowBuilder.tsx
+│   │       └── WorkflowControls.tsx
+│   ├── hooks/
+│   │   ├── useLocalStorage.ts  # Custom hooks
+│   │   └── useTheme.ts
+│   ├── styles/
+│   │   └── index.css         # Global styles and Tailwind directives
+│   ├── types/
+│   │   └── index.ts          # Core TypeScript types and interfaces
+│   ├── utils/
+│   │   ├── constants.ts      # Static configuration constants
+│   │   └── prompts.ts        # AI agent prompts and configuration
+│   ├── App.tsx               # Main application component
+│   └── main.tsx              # Application entry point
+├── .env                      # Environment variables (not committed)
+├── .gitignore
+├── index.html
+├── package.json
+├── tailwind.config.js
+├── tsconfig.json
+└── vite.config.ts
+```
 
-1.  **IMPORTS**
-2.  **CORE TYPES**
-3.  **CONFIGURATION & STATIC DATA**
-4.  **API LAYER**
-5.  **SVG ICONS**
-6.  **UTILITY HOOKS**
-7.  **UI COMPONENTS**
-8.  **MAIN APP COMPONENT**
-9.  **APP ENTRY POINT**
+This modern structure provides:
 
-This structure allows for clear separation of concerns while maintaining the benefits of a single file, and it is designed for easy migration to a multi-file project structure if needed in the future.
+- Clear separation of concerns
+- Improved maintainability and scalability
+- Better code organization and reusability
+- Enhanced development experience with hot module replacement
+- Type safety with TypeScript
+- Component-based development approach
+
+## 🚀 Migration Status
+
+✅ **Complete:** The application has been successfully migrated from the legacy single-file structure to the modern component-based architecture using Vite.
+
+✅ **All Components Migrated:** HistoryPanel, WorkflowBuilder, and all other UI components have been moved to their respective locations.
+
+✅ **Functionality Preserved:** All existing features work exactly as before, with improved code organization.
 
 ## 🤝 Contributing
 

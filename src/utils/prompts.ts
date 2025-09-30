@@ -1,5 +1,4 @@
-// This file will contain AI agent prompts and other static configuration.
-// The content from the "CONFIGURATION & STATIC DATA" section in `src/legacy_App.tsx` will be moved here.
+// AI agent prompts and other static configuration.
 
 export const companyInfo = {
     name: "Travelink",
@@ -15,6 +14,19 @@ export const companyInfo = {
         phone: "+995597775304"
     },
     description: "A premier travel agency specializing in unique and immersive tours in Georgia (Caucasus), focusing on cultural, historical, and adventurous experiences."
+};
+
+export const agentActions = {
+    dataAnalyst: "Analyzing data...",
+    marketingStrategist: "Formulating strategy...",
+    travelSpecialist: "Designing itinerary...",
+    seoExpert: "Optimizing for search...",
+    paidMediaSpecialist: "Preparing ad campaigns...",
+    contentWriter: "Writing content...",
+    socialMediaManager: "Creating social posts...",
+    logoDesigner: "Designing your logo...",
+    freestylePrompt: "Thinking creatively...",
+    customerService: "Preparing a response..."
 };
 
 export const agentPrompts = {

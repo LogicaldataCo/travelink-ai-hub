@@ -1,7 +1,7 @@
 import { GoogleGenAI } from "@google/genai";
 import { agentPrompts } from "../utils/prompts";
 
-// This file will contain all functions for interacting with the Google Gemini API.
+// API functions for interacting with the Google Gemini API.
 
 // If using Vite, extend ImportMetaEnv to include your env variables for TypeScript
 interface ImportMetaEnv {
